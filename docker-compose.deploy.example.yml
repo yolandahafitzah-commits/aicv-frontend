@@ -1,0 +1,14 @@
+services:
+  frontend:
+    image: ${AICV_FRONTEND_IMAGE:-ghcr.io/your-org/aicv-frontend:prod}
+    container_name: aicv-frontend-${APP_ENV:-prod}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+    networks:
+      - aicv-network
+
+networks:
+  aicv-network:
+    name: aicv-network-${APP_ENV:-prod}
+    external: true
