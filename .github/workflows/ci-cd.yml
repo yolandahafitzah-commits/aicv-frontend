@@ -180,5 +180,7 @@ jobs:
             docker network inspect "${NETWORK_NAME}" >/dev/null 2>&1 || docker network create "${NETWORK_NAME}"
 
             docker compose -p "aicv-${APP_ENV}-frontend" -f docker-compose.yml pull
+            docker compose -p "aicv-${APP_ENV}-frontend" -f docker-compose.yml down --remove-orphans || true
+            docker rm -f "aicv-frontend-${APP_ENV}" 2>/dev/null || true
             docker compose -p "aicv-${APP_ENV}-frontend" -f docker-compose.yml up -d --remove-orphans
             docker image prune -f
