@@ -1,3 +1,8 @@
 node_modules
 dist
 .git
+.env
+.env.local
+*.local
+docker-compose.deploy.yml
+docker-compose.yml
